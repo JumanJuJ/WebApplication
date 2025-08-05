@@ -1,0 +1,91 @@
+<script src= "../php/SessionStart.php"></script>
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta name="autore" content="CadeCheTubo: Caraffini Lorenzo, Chiussi Giovanni Emanuele, 
+        Bossi Damiano, Magri Manuel">
+    
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8"> 
+	
+    <meta name="description" content="Schermata Insegnamenti (, Corso e Mio Calendario): elenco dei tuoi 
+        insegnamenti (accessibile a tutti gli utenti) + (se sei presidente/vicario) visualizzi anche il 
+        corso di studio di cui sei presidente/vicario + button il mio calendario (visibile a tutti gli user)">
+	<title>Schermata Insegnamenti (, Corso e Mio Calendario)</title>
+	
+	<link rel="stylesheet" href="../assets/css/stylesheet.css" type="text/css">
+	<link rel="icon" href="../assets/img/icons/logo_unipr.ico" type="image/x-icon">
+</head>
+
+<body>
+    <!--banda superiore-->
+    <header>
+        <!--titolo-->
+        <h1>unipr</h1>
+
+        <!--container profilo-->
+        <div>
+            <p id="profilo"> 
+                <!--nome e cognome in arrivo dal server-->
+            </p>
+            
+            <!--icona profilo-->
+            <img src="../assets/img/utente.png" alt=""/>
+
+            <!--logout--> 
+            <a href="/logout" target="_self" title="logout">Logout</a>
+        </div>
+    </header>
+
+    <main>
+        <!--container corso di studio e insegnamenti-->
+        <section class="container" id="container_corsi_insegnamenti">
+            <!--corso di studio e insegnamenti-->
+            <div id="corsi_insegnamenti">
+                <!--corso di studio di cui l'utente è presidente/vicario in arrivo dal server-->
+            </div>
+        </section>
+
+        <!--button il mio calendario-->
+        <button id="tasto_calendario" type="button">Il mio Calendario</button>
+    </main>
+
+    <!--footer (banda inferiore)--> 
+    <footer>
+        <!--logo unipr-->
+        <img src="../assets/img/logo_unipr.png" alt="logo unipr"/>
+
+        <!--testo footer-->
+        <p id="footer">
+            2025 Università di Parma <br>
+            Via Università, 12 - I 43121 Parma <br>
+            <strong>Designed by CadeCheTubo</strong>
+        </p>
+    </footer>
+</body>
+
+<!--script JS-->
+
+<script src="/assets/js/jQuery/jquery.js"></script>
+<script type="module" src="/assets/js/Classi/Corso.js"></script>
+<script type="module" src="/assets/js/Classi/Insegnamento.js"></script>
+<script type="module" src="/assets/js/popolaCorsiInsegnamenti.js"></script>
+
+<script>
+    fetch(`/whoami`) 
+        .then((response) => {
+            return response.json();
+        })
+        .then(data => {
+            $("#profilo").prepend(`<p>${data.nome} ${data.cognome}</p>`);
+        })
+        .catch((error) => console.error("FETCH ERROR:", error));
+</script>
+
+<script type="text/javascript">
+    $("#tasto_calendario").click(function () {
+        location.href=`SchermataMioCalendario.html`;
+    });
+</script>
+</html>

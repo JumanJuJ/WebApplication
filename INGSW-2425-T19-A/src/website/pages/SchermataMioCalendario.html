@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta name="autore" content="CadeCheTubo: Caraffini Lorenzo, Chiussi Giovanni Emanuele, 
+        Bossi Damiano, Magri Manuel">
+    
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8"> 
+	
+    <meta name="description" content="Schermata del Mio Calendario: Qui l'utente 
+        (professore) visualizza il calendario di tutti i suoi appelli (approvati) di 
+        tutti i suoi insegnamenti">   
+	<title>Schermata del Mio Calendario</title>
+	
+    <link rel="stylesheet" href="../assets/css/stylesheet.css" type="text/css">
+    <link rel="stylesheet" href="../assets/css/calendario.css" type="text/css">
+	<link rel="icon" href="../assets/img/icons/logo_unipr.ico" type="image/x-icon">
+</head>
+
+<body id="schermatamiocal">
+    <!--banda superiore-->
+    <header>
+        <!--< torna agli insegnamenti-->
+        <a onclick="goBack()" id="goBackLink"> 
+            &lt; torna agli insegnamenti <!--&lt; carattere speciale "<"--> 
+        </a>
+        
+        <!--titolo-->
+        <h1>Il mio calendario</h1> 
+
+        <!--container profilo-->
+        <div>
+            <p id="profilo"> 
+            </p>
+            
+            <!--icona profilo-->
+            <img src="../assets/img/utente.png" alt=""/>
+
+            <!--logout--> 
+            <a href="/logout" target="_self" title="logout">Logout</a> 
+        </div>
+    </header>
+    
+    <main>
+        <section id="container_mio_calendario" class="container"></section>
+    </main>  
+    
+    <!--footer (banda inferiore)--> 
+    <footer>
+        <!--logo unipr-->
+        <img src="../assets/img/logo_unipr.png" alt="logo unipr"/>
+
+        <!--testo footer-->
+        <p id="footer">
+            2025 Università di Parma <br>
+            Via Università, 12 - I 43121 Parma <br>
+            <strong>Designed by CadeCheTubo</strong>
+        </p>
+    </footer>
+
+    <!--script js-->
+    <script src="/assets/js/jQuery/jquery.js"></script>
+    <script type="module" src="/assets/js/Classi/Calendario.js"></script>
+    <script type="module" src="/assets/js/mioCalendario.js"></script>
+    <script type="text/javascript">
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+
+    <!-- Script per il nome nel container del profilo -->
+    <script>
+        fetch(`/whoami`)
+            .then((response) => {
+                return response.json();
+            })
+            .then(data => {
+                $("#profilo").prepend(`<p>${data.nome} ${data.cognome}</p>`);
+            })
+            .catch((error) => console.error("FETCH ERROR:", error));
+    </script>
+
+</body>
+</html>

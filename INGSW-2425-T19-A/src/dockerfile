@@ -1,0 +1,18 @@
+FROM php:8.2-apache
+
+#Abilita il reindirizzamento dei path non trovati
+RUN a2enmod rewrite
+
+WORKDIR /var/www/html
+COPY ./website .
+RUN docker-php-ext-install pdo_mysql
+
+# Reindirizza i path non trovati verso index.html
+RUN echo "<Directory /var/www/html> \n\
+   AllowOverride All \n\
+</Directory>" >> /etc/apache2/apache2.conf
+
+RUN chmod -R 755 /var/www/html
+RUN chmod 644 /var/www/html/.htaccess
+
+EXPOSE 80

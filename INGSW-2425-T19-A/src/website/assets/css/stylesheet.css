@@ -1,0 +1,479 @@
+@import url(reset.css); /*inclusione file di reset formattazione automatica del browser*/
+
+/*
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+                                                        STILE GENERALE
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+*/
+
+/*body*/
+html, body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    font-size: medium;
+    /*color:;*/
+    line-height: 1.2;
+    /*text-indent:;*/
+    /*text-align:;*/
+    letter-spacing: normal;
+    word-spacing: normal;
+    width: 100%;
+    height: 100%;
+    padding: 0%;
+    margin: 0%;
+    /*border:;*/
+    /*border-radius:;*/
+    /*overflow:;*/
+    background-color: rgb(255, 255, 255);
+    /*position:;*/
+    /*float:;*/
+    /*clear:;*/
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+/*testo in grassetto*/
+strong {
+    font-weight: bold;
+}
+
+/*link*/
+a {
+    text-decoration: underline;
+    color: rgb(28, 42, 192);
+}
+
+/*link on mouse over*/
+a:hover {
+    color:rgb(8, 180, 228);
+    cursor: pointer;
+}
+
+/*contenuto della pagina*/
+main {
+    width: 100%;
+    padding: auto;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    justify-content: center; 
+    align-items: center; 
+    align-self: center;
+}
+
+/*contenitore generico*/
+.container {
+    width: auto;
+    padding: 20px;
+    margin-top:10px;  
+    background-color: rgb(237, 237, 237);
+    border: 1px solid rgb(205, 205, 205);
+    border-radius: 10px;  
+    display: flex;
+}
+
+/*bottone generico*/
+button {
+    padding: 10px;
+    background-color: rgb(16, 178, 211); 
+    color: white;
+    border: none;
+    border-radius: 5px; 
+    font-size: 16px; 
+    font-weight: bold; 
+    cursor: pointer; 
+}
+
+/*on mouse over bottone generico*/
+button:hover {
+    background-color: rgb(2, 158, 186); 
+}
+
+
+
+
+
+/*
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+                                                        HEADER
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+*/
+
+/*banda superiore*/
+header {
+    width: 100%;
+    min-height: 74px;
+    padding: 0 18px; 
+    background-color: rgb(133, 222, 239);
+    display: flex;
+    box-sizing: border-box;
+    justify-content: space-between;
+}
+
+/*< Torna a schermata precedente*/
+header a#goBackLink {
+    text-decoration: none; 
+    color: rgb(0, 0, 0);
+    font-size: 17px; 
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/*"< Torna a schermata precedente" on mouse over*/
+header a#goBackLink:hover {
+    color: rgba(255, 255, 255, 0.79);
+}
+
+/*titolo*/ 
+header h1 {
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 24px;
+    color: rgb(15, 15, 15);
+    display: flex;
+    text-align: center; 
+    align-items: center; 
+}
+
+/*profilo*/
+header div {
+    background-color: rgb(203, 227, 233);
+    border: 1px solid rgb(15, 15, 15);
+    border-radius: 10px;
+    display: flex;
+    align-items:center; 
+    justify-content: space-between;
+    margin-top: 7px;
+    margin-bottom: 7px;
+    margin-right: -12px;
+}
+
+/*testo nel profilo*/
+header div p{
+    font-weight: lighter;
+    font-size: 13px;
+    color: rgb(15, 15, 15);
+    margin: 6px;
+    text-align: left;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/*immagine utente*/
+header div img {
+    width: 47px;
+    height: 47px;
+    border: 1px solid rgb(15, 15, 15);
+    border-radius: 50%;
+}
+
+/*Logout*/
+header div a {
+    font-weight: lighter;
+    font-size: 14px;
+    margin: 7px;
+    text-align: center;
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+
+
+/*
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+                                                        FOOTER
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+*/
+
+/*banda inferiore*/
+footer {
+    width: 100%;
+    height: 68px; 
+    margin-top:10px;
+    padding-top: 2px;
+    padding-bottom: 0;
+    background-color: rgb(211, 233, 237);
+    align-self: flex-end;
+    display: flex;
+    box-sizing: border-box;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/*logo unipr nel footer*/
+footer img {
+    width: 55px;
+    height: 55px;
+    margin-right: 3px;
+    align-self: center;
+}
+
+/*testo nel footer*/
+footer p {
+    font-weight: lighter;
+    font-size: 11px;
+    color: rgb(15, 15, 15);
+    margin-left: 2px;
+    text-align: left;
+    align-self: center;
+    justify-content: right;
+}
+
+
+
+
+/*
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+                                                    SCHERMATA DI LOGIN
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+*/
+
+/*contenitore di login*/
+#login-container {
+    width: 90%;
+    max-width: 390px; 
+    display:flex;
+    justify-self:center; 
+    box-sizing: border-box;
+    text-align: left;
+    align-self: center;
+    justify-content: center;
+    margin-bottom: 0px;
+}
+
+/*labels del login*/
+#login-container label {
+    display: block; 
+    margin-bottom: 6px;
+    font-weight: bold; 
+    font-size: 15px; 
+    color: rgb(15, 15, 15);
+}
+
+/*inputs del login*/
+#login-container input {
+    width: 100%; 
+    padding: 10px;
+    margin-bottom: 15px; 
+    border: 1px solid rgb(205, 205, 205); 
+    border-radius: 5px; 
+    font-size: 14px; 
+    box-sizing: border-box; 
+}
+
+/*bottone di login*/
+#login-container button {
+    width: 100%;
+}
+
+/*"Password dimenticata"*/
+#login-container a {
+    display: block;
+    margin-top: 13px; 
+    font-size: 14px;
+    justify-self: center;
+}
+
+
+
+
+/*
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+                                    SCHERMATA LISTA CORSO, INSEGNAMENTI E MIO CALENDARIO
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+*/
+
+/*container dell'elenco dei corsi e degli insegnamenti*/
+#container_corsi_insegnamenti {
+    width: 500px;
+    height: 350px;  
+    justify-self: center;
+    align-self: center;
+}
+
+/*bottone per andare a visualizzare Il mio calendario*/
+#tasto_calendario {
+    width: 500px;
+    height: 48px;
+    margin-top: 11px;
+    display: flex;
+    justify-self: center;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+/*insegnamenti*/
+#corsi_insegnamenti h2 .tuoiinsegnamenti{
+    padding-top: 15px;
+}
+
+/*titoli*/
+#corsi_insegnamenti h2{
+    text-transform: uppercase;
+}
+
+/*corso e insegnamenti*/
+#corsi_insegnamenti a{
+    padding-left:10px;
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+}
+
+/*corso e insegnamenti al passaggio del mouse*/
+#corsi_insegnamenti a:hover {
+    color:  rgb(133, 222, 239);
+    cursor: pointer;
+}
+
+
+
+/*
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+                                            SCHERMATA APPELLI INSEGNAMENTO
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+*/
+
+/*container di invio proposta e container degli appelli*/
+#form_container, #container_appelli{
+    width: 470px;
+    height: auto;
+    display: block;
+    justify-self: center;
+}
+
+#form_container {
+    padding-bottom:15px;
+}
+
+#container_appelli{
+    padding: 15px;
+}
+
+/*button invio*/
+#form_container button {
+    margin-top: 5px;
+}
+
+/*buttons aggiungi proposta*/
+#container_appelli button {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-self: center;
+}
+
+/*tabelle nel container degli appelli*/
+#container_appelli table {
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgb(15, 15, 15);
+    justify-self: center;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+/*intestazioni tabelle nel container degli appelli*/
+#container_appelli th {
+    background-color: rgb(196, 196, 196);
+    border: 1px solid rgb(15, 15, 15);
+    width: 155px;
+    text-align: center;
+    vertical-align: middle;
+    padding: 10px;
+}
+
+/*celle tabelle nel container degli appelli*/
+#container_appelli td {
+    border: 1px solid rgb(15, 15, 15);
+    text-align: center;
+    vertical-align: middle;
+    align-content: center;
+    width: 155px;
+    height: 53px;
+}
+
+#container_appelli td button {
+    display: block;
+    margin: 0 auto;
+}
+
+
+
+
+
+/*
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+                                                SCHERMATA MODIFICA CALENDARIO
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+*/
+
+/*container degli appelli modificabili*/
+#container_appelli_modificabili {
+    width: 950px;
+    height: auto;
+    display: block;
+    justify-self: center;
+    padding: 15px;
+}
+
+/*button accetta modifiche*/
+#form_tabella_appelli button {
+    display: block;
+    margin: 0px auto;
+}
+
+/*tabelle nel container degli appelli modificabili*/
+#container_appelli_modificabili table {
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgb(15, 15, 15);
+    justify-self: center;
+    width: auto;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+/*intestazioni tabelle nel container degli appelli modificabili*/
+#container_appelli_modificabili th {
+    background-color: rgb(196, 196, 196);
+    border: 1px solid rgb(15, 15, 15);
+    width: auto;
+    text-align: center;
+    vertical-align: middle;
+    padding: 10px;
+}
+
+/*celle tabelle nel container degli appelli modificabili*/
+#container_appelli_modificabili td {
+    border: 1px solid rgb(15, 15, 15);
+    text-align: center;
+    vertical-align: middle;
+    align-content: center;
+    width: auto;
+    padding-left: 4px;
+    padding-right: 4px;
+    height: 53px;
+}

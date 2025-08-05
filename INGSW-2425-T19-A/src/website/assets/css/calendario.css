@@ -1,0 +1,135 @@
+main {
+    padding-top: 15px;
+}
+
+.container {
+    border: none;
+}
+
+#schermatamiocal .calendario {
+    margin-left: 30px;
+    margin-right: 30px;
+    margin-bottom: 10px;
+}
+
+#schermatacalendari .calendario {
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-bottom: 10px;
+}
+
+.calendario h2 {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1em;
+}
+
+.calendario-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.griglia-giorni-settimana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.griglia-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+.giorno-settimana {
+    border: 1px solid #ffffff;
+    min-height: 15px;
+    padding: 5px;
+    position: relative;
+}
+
+.giorno {
+    border: 1px solid #ffffff;
+    min-height: 90px;
+    width: 125px;
+    padding: 5px;
+    position: relative;
+}
+
+.intestazione {
+    background-color: #eee;
+    font-weight: bold;
+    text-align: center;
+}
+
+.vuoto {
+    background-color: #ccc;
+}
+
+.data {
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.appello {
+    margin-top: 5px;
+    padding: 3px;
+    border-radius: 4px;
+    color: white;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000;
+}
+
+.calendario-nav {
+    position: absolute;
+    right: 0;
+    gap: 5px;
+    justify-content: end;
+    margin-bottom: 1em;
+}
+
+.calendario-nav button {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 0 10px;
+    align-items: end;
+    color: gray;
+}
+
+.calendario-nav button:hover {
+    color: #007bff;
+}
+
+#schermatacalendari #calendario_2025, #calendario_2024, #calendario_2023 {
+    min-width: auto;
+    max-width: 90%;
+    background-color: #eee;
+    overflow-x: auto;
+    overflow-y: hidden; 
+    border: 1px solid rgb(205, 205, 205);
+}
+
+#schermatamiocal #calendario_2025 {
+    border: 1px solid rgb(205, 205, 205);
+}
+
+#schermatacalendari #titolo_2025 {
+    width: 4610px;
+    display: flex;
+}
+
+#container_mio_calendario {
+    background-color: white;
+}
+
+#pulsanti_proposta_calendario {
+    margin-top: 15px;
+}

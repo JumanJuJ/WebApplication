@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta name="autore" content="CadeCheTubo: Caraffini Lorenzo, Chiussi Giovanni Emanuele, 
+        Bossi Damiano, Magri Manuel">
+    
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8"> 
+
+    <meta name="description" content="Schermata di Modifica del Calendario: 
+        Qui l'utente (presidente o vicario) visualizza l'elenco degli appelli d'esame della proposta di calendario selezionata
+        + il bottone modifica calendario.">
+
+	<title>Schermata di Modifica del Calendario</title>
+	
+    <link rel="stylesheet" href="../assets/css/stylesheet.css" type="text/css">
+	<link rel="icon" href="../assets/img/icons/logo_unipr.ico" type="image/x-icon">
+
+</head>
+
+<body>
+    <!--banda superiore-->
+    <header>
+        <!--< torna agli insegnamenti-->
+        <a onclick="goBack()" id="goBackLink"> 
+            &lt; torna ai calendari <!--&lt; carattere speciale "<"--> 
+        </a>
+
+        <!--titolo-->
+        <h1>Modifica Calendario</h1> 
+
+        <!--container profilo-->
+        <div>
+            <p id="profilo"> </p>
+            
+            <!--icona profilo-->
+            <img src="../assets/img/utente.png" alt=""/>
+
+            <!--logout--> 
+            <a href="/logout" target="_self" title="logout">Logout</a> 
+        </div>
+    </header>
+
+    <main>
+        <!--container appelli -->
+        <div id="container_appelli_modificabili" class="container"></div>
+    </main> 
+
+    <!--footer (banda inferiore)--> 
+    <footer>
+        <!--logo unipr-->
+        <img src="../assets/img/logo_unipr.png" alt="logo unipr"/>
+
+        <!--testo footer-->
+        <p id="footer">
+            2025 Università di Parma <br>
+            Via Università, 12 - I 43121 Parma <br>
+            <strong>Designed by CadeCheTubo</strong>
+        </p>
+    </footer>
+    <script src="../assets/js/jQuery/jquery.js"></script>
+    <script src="../assets/js/Classi/Sessione.js"></script>
+    <script src="../assets/js/Classi/Proposta.js"></script>
+    <script type="module" src="../assets/js/popolaSchermataModificaCalendario.js"></script>
+</body>
+
+<!-- Script per il nome nel container del profilo -->
+<script>
+    fetch(`/whoami`)
+        .then((response) => {
+            return response.json();
+        })
+        .then(data => {
+            $("#profilo").prepend(`<p>${data.nome} ${data.cognome}</p>`);
+        })
+        .catch((error) => console.error("FETCH ERROR:", error));
+</script>
+
+<!--script JS per gestire l'evento "torna alla pagina precedente"-->
+<script type="text/javascript">
+    function goBack() {
+        //torna alla pagina precedente
+        window.history.back();
+    }
+</script>
+</html>

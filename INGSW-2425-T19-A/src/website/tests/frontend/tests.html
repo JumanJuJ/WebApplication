@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Test Runner</title>
+</head>
+<body>
+    <h1>Esecuzione dei Test JavaScript</h1>
+    <p>Risultati nella console.</p>
+
+    <div id="testing_div"></div>
+
+    <script type="module">
+        document.addEventListener('DOMContentLoaded', () => {
+            Promise.all([
+                import('./test_runner.js')
+            ])
+            .then(() => {
+                return Promise.all([
+                    import('./tests.js'),
+                    import('./calendario_tests.js'),
+                    import('./corsi_insegnamenti_tests.js'),
+                    import('./date_utility_tests.js'),
+                    import('./tabella_proposte_tests.js'),
+                    import('./modifica_calendario_tests.js'),
+                    import('./display_calendario_tests.js')
+                ]);
+            })
+            .then(() => {
+                beginTesting();
+            })
+            .catch((error) => {
+                console.error('Failed to load tests:', error);
+            });
+        });
+    </script>
+</body>
+</html>

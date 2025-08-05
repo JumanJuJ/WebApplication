@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta name="autore" content="CadeCheTubo: Caraffini Lorenzo, Chiussi Giovanni Emanuele, 
+        Bossi Damiano, Magri Manuel">
+    
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8"> 
+
+    <meta name="description" content="Schermata degli Appelli di un Insegnamento: 
+        Qui l'utente (professore) gestisce le proposte degli appelli d'esame 
+        dei suoi insegnamenti.">
+
+	<title>Schermata delle Proposte degli Appelli</title>
+	
+    <link rel="stylesheet" href="../assets/css/stylesheet.css" type="text/css">
+	<link rel="icon" href="../assets/img/icons/logo_unipr.ico" type="image/x-icon">
+
+</head>
+
+<body>
+    <!--banda superiore-->
+    <header>
+        <!--< torna agli insegnamenti-->
+        <a onclick="goBack()" id="goBackLink"> 
+            &lt; torna agli insegnamenti <!--&lt; carattere speciale "<"--> 
+        </a>
+
+        <!--titolo-->
+        <h1></h1>
+
+        <!--container profilo-->
+        <div>
+            <p id="profilo"> </p>
+            
+            <!--icona profilo-->
+            <img src="../assets/img/utente.png" alt=""/>
+
+            <!--logout--> 
+            <a href="/logout" target="_self" title="logout">Logout</a> 
+        </div>
+    </header>
+
+    <main>
+
+        <div id="form_container" class="container"></div>
+
+        <!--container appelli -->
+        <div id="container_appelli" class="container" ></div>
+        
+    </main> 
+
+    <!--footer (banda inferiore)--> 
+    <footer>
+        <!--logo unipr-->
+        <img src="../assets/img/logo_unipr.png" alt="logo unipr"/>
+
+        <!--testo footer-->
+        <p id="footer">
+            2025 Università di Parma <br>
+            Via Università, 12 - I 43121 Parma <br>
+            <strong>Designed by CadeCheTubo</strong>
+        </p>
+    </footer>
+    <script src="../assets/js/jQuery/jquery.js"></script>
+    <script type="module" src="../assets/js/Classi/Sessione.js"></script>
+    <script type="module" src="../assets/js/Classi/Proposta.js"></script>
+    <script type="module" src="../assets/js/popolaTabellaProposte.js"></script>
+</body>
+
+<!-- Script per il nome nel container del profilo -->
+<script>
+    fetch(`/whoami`)
+        .then((response) => {
+            return response.json();
+        })
+        .then(data => {
+            $("#profilo").prepend(`<p>${data.nome} ${data.cognome}</p>`);
+        })
+        .catch((error) => console.error("FETCH ERROR:", error));
+</script>
+
+<!--script JS per gestire l'evento "torna alla pagina precedente"-->
+<script type="text/javascript">
+    function goBack() {
+        //torna alla pagina precedente
+        window.history.back();
+    }
+</script>
+</html>

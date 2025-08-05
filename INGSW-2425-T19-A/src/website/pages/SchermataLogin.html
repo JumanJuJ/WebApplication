@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta name="autore" content="CadeCheTubo: Caraffini Lorenzo, Chiussi Giovanni Emanuele, 
+        Bossi Damiano, Magri Manuel">
+	
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8"> 
+	
+    <meta name="description" content="Schermata di Login">
+	<title>Schermata di Login</title>
+	
+	<link rel="stylesheet" href="../assets/css/stylesheet.css" type="text/css">
+	<link rel="icon" href="../assets/img/icons/logo_unipr.ico" type="image/x-icon">
+</head>
+
+<body>
+    <!--banda superiore-->
+    <header>
+        <h1 id=titolo>unipr</h1>
+    </header>
+
+    <main>
+
+        <!--container login--> 
+        <section class="container" id="login-container"></section>
+    </main>
+
+    <!--footer (banda inferiore)--> 
+    <footer>
+        <!--logo unipr-->
+        <img src="../assets/img/logo_unipr.png" alt="logo unipr"/>
+
+        <!--testo footer-->
+        <p id="footer">
+            2025 Università di Parma <br>
+            Via Università, 12 - I 43121 Parma <br>
+            <strong>Designed by CadeCheTubo</strong>
+        </p>
+    </footer>
+
+    <script src="../assets/js/jQuery/jquery.js"></script>
+
+    <script type="text/javascript">
+        $(function() {
+            //Generazione del form dinamicamente
+            let formHtml = `
+                <form id="login-form">
+                    <label for="email">Username:</label>
+                    <input type="email" id="email" name="email" placeholder="nome.cognome@docenti.unipr.it" required>
+                    <span id="email-error" class="error"></span>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Inserisci password" required>
+                    <span id="password-error" class="error"></span>
+
+                    <button type="submit">Accedi</button>
+
+                    <a href="" target="_blank" title="link password dimenticata">Password dimenticata?</a> 
+                    <!--NON IMPLEMENTATO-->
+
+                    <div id="login-message"></div>
+                </form>
+            `;
+            
+            $('#login-container').html(formHtml);
+
+            //validazione lato client con AJAX
+            $('#login-form').on('submit', function(event) {
+                event.preventDefault();
+                let email = $('#email').val().trim();
+                let password = $('#password').val().trim();
+                let valid = true;
+
+                $('.error').text('');
+
+                //controllo validità email
+               // da commentare se voglio accedere con user di test
+                let emailPattern = /^[a-z]+\.[a-z]+@docenti\.unipr\.it$/;
+                if (!emailPattern.test(email)) {
+                    $('#email-error').text('Formato email non valido! esso deve essere nome.cognome@docenti.unipr.it');
+                    valid = false;
+                }
+
+                //controllo validità password
+                //da commentare se voglio accedere con user di test
+                let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+                if (!passwordPattern.test(password)) {
+                    $('#password-error').text('Password non valida! Essa deve contenere almeno 8 caratteri, una maiuscola, una minuscola, un numero e un carattere speciale');
+                    valid = false;
+                }
+
+                if (!valid) return;
+
+                //richiesta post al server
+                $.post("/login", {
+                    email: email,
+                    password: password
+                })
+                .done(function(response) {
+                    if (response.success) {
+                        window.location.href = 'SchermataInsegnamenti.html';
+                    }
+                    else {
+                        $("#login-message").text(response.message || "Errore nell'inserimento dei dati.").show();
+                    }
+                })
+                .fail(function(xhr, status, error) {
+                    $("#login-message").text("Errore nella comunicazione con il server: " + error).show();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
